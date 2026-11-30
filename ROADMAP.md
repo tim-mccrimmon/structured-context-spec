@@ -96,6 +96,17 @@ inform decisions; the maintainer may shorten an RFC's comment period, as was don
 The transition to broader community governance is deferred to 1.0, which this roadmap does not
 schedule.
 
+## 0.8.0 (planning)
+
+Not yet scheduled. Scope is deliberately narrow (decided 2026-11-29): 0.8 contains only these
+four items, which SCP's evidence-layer direction (SCP ADR 0002) needs early. Other targets
+previously marked 0.8 in `ISSUES.md` move to a later release.
+
+- **Cedar compile target** for Policy SCDs, with stable rule ids (ISS-083).
+- **Identity-to-policy-set mapping bundle** (ISS-084).
+- **Tool map bundle** (ISS-085).
+- **Published policy-digest construction rule** (ISS-086).
+
 ## Beyond 0.7.0
 
 Not scheduled:
