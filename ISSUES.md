@@ -12,23 +12,27 @@ from those lines by `python scripts/issues_scorecard.py`, and CI checks it is cu
 
 ## Scorecard
 
-82 issues: open 16 · proposed 1 · deferred 4 · done 61.
+86 issues: open 20 · proposed 1 · deferred 4 · done 61.
 
 | Target | Issue | Title | Status | Priority | Effort | Spec | Evidence |
 |---|---|---|---|---|---|---|---|
-| 0.8 | ISS-064 | Audience of SCD items | open | high | L | yes | strong |
-| 0.8 | ISS-065 | Placement facts | open | high | L | yes | strong |
-| 0.8 | ISS-077 | Starter Domains per ontology | open | high | L | yes | expected |
-| 0.8 (proposed) | ISS-060 | Item-level SCD edits | open | medium | M | no | strong |
-| 0.8 (decide after the WP-13 rc6 rerun) | ISS-063 | Skills: assessment pass | open | medium | L | no | once |
-| 0.8 | ISS-066 | Duplicate rules within a bundle, and its size | open | medium | M | no | strong |
-| 0.8 | ISS-071 | Install matrix: Cursor, Codex, GitHub Copilot | deferred | medium | M | no | expected |
-| 0.8 | ISS-074 | Rename the approver fields to "released by" | open | medium | M | yes | strong |
-| 0.8 | ISS-075 | Project records the Domain version it was reviewed against | open | medium | M | yes | once |
-| 0.8 | ISS-076 | Starter outline from the ontology | open | medium | M | no | once |
-| 0.8 | ISS-078 | Universal ontology backbone | open | medium | L | yes | expected |
-| 0.8 | ISS-079 | Effective context view | open | medium | L | yes | expected |
+| 0.8 | ISS-083 | Cedar compile target for Policy SCDs | open | high | L | yes | expected |
+| 0.8 | ISS-084 | Identity-to-policy-set mapping bundle | open | high | M | yes | expected |
+| 0.8 | ISS-085 | Tool map bundle | open | high | M | yes | expected |
+| 0.8 | ISS-086 | Published policy-digest construction rule | open | medium | S | yes | expected |
+| later | ISS-064 | Audience of SCD items | open | high | L | yes | strong |
+| later | ISS-065 | Placement facts | open | high | L | yes | strong |
+| later | ISS-077 | Starter Domains per ontology | open | high | L | yes | expected |
 | later | ISS-025 | EU AI Act baseline changed by the Digital Omnibus: re-verify before encoding | open | medium | S | no | expected |
+| later (proposed) | ISS-060 | Item-level SCD edits | open | medium | M | no | strong |
+| later (decide after the WP-13 rc6 rerun) | ISS-063 | Skills: assessment pass | open | medium | L | no | once |
+| later | ISS-066 | Duplicate rules within a bundle, and its size | open | medium | M | no | strong |
+| later | ISS-071 | Install matrix: Cursor, Codex, GitHub Copilot | deferred | medium | M | no | expected |
+| later | ISS-074 | Rename the approver fields to "released by" | open | medium | M | yes | strong |
+| later | ISS-075 | Project records the Domain version it was reviewed against | open | medium | M | yes | once |
+| later | ISS-076 | Starter outline from the ontology | open | medium | M | no | once |
+| later | ISS-078 | Universal ontology backbone | open | medium | L | yes | expected |
+| later | ISS-079 | Effective context view | open | medium | L | yes | expected |
 | later | ISS-010 | Model-routing metadata | deferred | low | M | yes | expected |
 | later | ISS-011 | Multi-author provenance | deferred | low | M | yes | expected |
 | later | ISS-024 | Regulatory classification block on the Context of Use SCD | proposed | low | M | yes | expected |
@@ -1120,7 +1124,7 @@ versions the root, with one dry run listing every snapshot, manifest, pin, commi
 
 ### ISS-060 - Item-level SCD edits
 **Status:** open
-**Target:** 0.8 (proposed) · **Priority:** medium · **Effort:** M · **Spec:** no · **Evidence:** strong
+**Target:** later (proposed) · **Priority:** medium · **Effort:** M · **Spec:** no · **Evidence:** strong
 Adding or changing one prohibition, directive, or fact means re-sending the whole SCD to
 `scs scd write`. Add an engine command to add, replace, or remove one item by id, with
 `--dry-run` showing only that change.
@@ -1145,7 +1149,7 @@ for unused clauses before release.
 
 ### ISS-063 - Skills: assessment pass
 **Status:** open
-**Target:** 0.8 (decide after the WP-13 rc6 rerun) · **Priority:** medium · **Effort:** L · **Spec:** no · **Evidence:** once
+**Target:** later (decide after the WP-13 rc6 rerun) · **Priority:** medium · **Effort:** L · **Spec:** no · **Evidence:** once
 Review finds what is wrong but rarely what is missing. Add a pass to the draft cycle that runs
 typical tasks against the compiled draft and returns a gap list (covered, partial, absent; too
 tight; unclear gates) for the reviewer to fill in or defer. It points to gaps and never writes
@@ -1157,7 +1161,7 @@ The rc6 rerun shows whether a task-based pass is still needed.
 
 ### ISS-064 - Audience of SCD items
 **Status:** open
-**Target:** 0.8 · **Priority:** high · **Effort:** L · **Spec:** yes · **Evidence:** strong
+**Target:** later · **Priority:** high · **Effort:** L · **Spec:** yes · **Evidence:** strong
 Everything compiles, so content that informs people (vendor qualification, retention,
 accountability tables) enters the assistant's context, where it doubles the artifact and is
 repeated back to users as instructions. In the acceptance artifact 28 of 92 items were of this
@@ -1166,7 +1170,7 @@ both and the compiler emits only assistant items.
 
 ### ISS-065 - Placement facts
 **Status:** open
-**Target:** 0.8 · **Priority:** high · **Effort:** L · **Spec:** yes · **Evidence:** strong
+**Target:** later · **Priority:** high · **Effort:** L · **Spec:** yes · **Evidence:** strong
 Rules that depend on where the assistant runs (for example, which tool it is in) cannot
 resolve, because the same artifact goes to every placement and SCS has no place to say where it
 was placed. Without it the assistant asked the user on every task; given one line naming the
@@ -1174,7 +1178,7 @@ tool, it applied the rules. Give placement a home for such facts.
 
 ### ISS-066 - Duplicate rules within a bundle, and its size
 **Status:** open
-**Target:** 0.8 · **Priority:** medium · **Effort:** M · **Spec:** no · **Evidence:** strong
+**Target:** later · **Priority:** medium · **Effort:** M · **Spec:** no · **Evidence:** strong
 `scs stack` reports duplicates across layers only. Six clusters of the same rule appeared across
 sections of one Domain. Add a within-bundle duplicate check (validator or `scs stack`).
 Seen again in the WP-13 rc6 run (2026-11-10): the first draft had 92 items, about 21.9K
@@ -1238,7 +1242,7 @@ generate them in CI or check them in and version them in CI.
 
 ### ISS-071 - Install matrix: Cursor, Codex, GitHub Copilot
 **Status:** deferred (2026-11-11): the skills have not been tried in these clients yet; moved to 0.8
-**Target:** 0.8 · **Priority:** medium · **Effort:** M · **Spec:** no · **Evidence:** expected
+**Target:** later · **Priority:** medium · **Effort:** M · **Spec:** no · **Evidence:** expected
 `docs/install-matrix.md` records Claude Code and Claude (claude.ai); the other three clients are
 not yet tried.
 
@@ -1262,39 +1266,39 @@ investigated.
 
 ### ISS-074 - Rename the approver fields to "released by"
 **Status:** open
-**Target:** 0.8 · **Priority:** medium · **Effort:** M · **Spec:** yes · **Evidence:** strong
+**Target:** later · **Priority:** medium · **Effort:** M · **Spec:** yes · **Evidence:** strong
 The person named at release authorizes a version into the repository; certification happens in
 the organization's own system (ISS-068). 0.7 changed the wording in the review package and
 skills but kept `version_approved_by` and `--approved-by`. Rename in the 0.8 RFC.
 
 ### ISS-075 - Project records the Domain version it was reviewed against
 **Status:** open
-**Target:** 0.8 · **Priority:** medium · **Effort:** M · **Spec:** yes · **Evidence:** once
+**Target:** later · **Priority:** medium · **Effort:** M · **Spec:** yes · **Evidence:** once
 D-90 (`plan/0.7/07-decisions-and-gaps.md`): a reference (`bundle:<domain>@<version>`) in the
 Project manifest, not an import. A schema change, so an RFC (the 0.8 roles RFC). Until then
 `scs status` compares against the Domain's latest tag.
 
 ### ISS-076 - Starter outline from the ontology
 **Status:** open
-**Target:** 0.8 · **Priority:** medium · **Effort:** M · **Spec:** no · **Evidence:** once
+**Target:** later · **Priority:** medium · **Effort:** M · **Spec:** no · **Evidence:** once
 A plain-language `starter.md` generated from the ontology (concept templates' open fields and
 the intake questions), in the kit and offered in the welcome, for Domains and Projects. Moved
 from rc3 to 0.8.
 
 ### ISS-077 - Starter Domains per ontology
 **Status:** open
-**Target:** 0.8 · **Priority:** high · **Effort:** L · **Spec:** yes · **Evidence:** expected
+**Target:** later · **Priority:** high · **Effort:** L · **Spec:** yes · **Evidence:** expected
 A default starter Domain bundle per ontology, for organizations with no AI policy to draft from.
 
 ### ISS-078 - Universal ontology backbone
 **Status:** open
-**Target:** 0.8 · **Priority:** medium · **Effort:** L · **Spec:** yes · **Evidence:** expected
+**Target:** later · **Priority:** medium · **Effort:** L · **Spec:** yes · **Evidence:** expected
 A small universal set of concepts, with the industry layer built during intake rather than
 chosen from a fixed list. RFC.
 
 ### ISS-079 - Effective context view
 **Status:** open
-**Target:** 0.8 · **Priority:** medium · **Effort:** L · **Spec:** yes · **Evidence:** expected
+**Target:** later · **Priority:** medium · **Effort:** L · **Spec:** yes · **Evidence:** expected
 The shape of a Project's effective context (its own rules plus the inherited Domain), with
 provenance per rule, as a specified view rather than only the review package's rendering.
 Related: ISS-068, `plan/0.8/bundle-review-process.md` phase 5.
@@ -1330,3 +1334,45 @@ as `source_digest`, so whoever deploys or audits it can confirm it is the approv
 checking that at runtime is outside SCS. A clarification, not a new field: no RFC.
 (2) scs-domain and scs-project step 8: after a release, tell the user what to cite in their
 approval record (version, content digest, review package path).
+
+### ISS-083 - Cedar compile target for Policy SCDs
+**Status:** open
+**Target:** 0.8 · **Priority:** high · **Effort:** L · **Spec:** yes · **Evidence:** expected
+Policy SCDs (`spec/0.5/project-tier.md` §5.7) are advisory today; enforcement was left to a
+runtime-specific compilation step. Add `scs compile --target cedar`: emit a Cedar schema and
+policy set from Policy SCDs, with one stable rule id per policy (`@id` annotation), the
+`source_digest` of the release, and a build-time validation step using the Cedar library.
+Optional CI gate: a permission diff between two releases (Cedar Symbolic Compiler,
+`check_implies`, pre-1.0). Target plain Cedar, not Dogwood. Engines return policy ids only, so
+the rule ids must be stable across releases. Background:
+`~/Projects/work/creative/projects/scs-scp-research-11.2026/cedar.md`. Consumer: SCP ADR 0002
+(deployment ledger, audit record). Likely needs an RFC.
+
+### ISS-084 - Identity-to-policy-set mapping bundle
+**Status:** open
+**Target:** 0.8 · **Priority:** high · **Effort:** M · **Spec:** yes · **Evidence:** expected
+An approved, versioned map from IdP roles or groups to an SCS policy set and context artifact.
+It is approved in SCS, not edited in a runtime database, and its digest is recorded in each
+audit record. Define the format and validation; keep it IdP-neutral (Keycloak, Entra, Okta map
+onto the same keys). Background:
+`~/Projects/work/creative/projects/scs-scp-research-11.2026/identity.md`. Consumer: SCP ADR 0002
+item 4.
+
+### ISS-085 - Tool map bundle
+**Status:** open
+**Target:** 0.8 · **Priority:** high · **Effort:** M · **Spec:** yes · **Evidence:** expected
+A separate bundle mapping real tool names to the Policy SCD capability classes, with each entry
+keyed by a hash of the tool definition so a changed definition no longer matches. Unmapped
+tools are denied in strict mode and reported in observe mode. Its own bundle so it can be
+released without a policy release. Runtimes may restrict without a release; widening access
+needs a release. Background: `cedar.md` §8. Consumer: SCP ADR 0002 items 4 and 8.
+
+### ISS-086 - Published policy-digest construction rule
+**Status:** open
+**Target:** 0.8 · **Priority:** medium · **Effort:** S · **Spec:** yes · **Evidence:** expected
+No current audit-record draft defines what a `policyDigest` is computed over. Specify how a
+verifier computes it from an SCS release: `source_digest`, the rule ids that decided, and the
+identity-map and tool-map digests, with canonicalization. To be offered as review comments on
+draft-gilda-audit-agent-audit-record and AAIF O&T issue #41, not as a separate spec. Background:
+`~/Projects/work/creative/projects/scs-scp-research-11.2026/12-verifiable-action-records.md`. Depends on ISS-083 to
+ISS-085.
