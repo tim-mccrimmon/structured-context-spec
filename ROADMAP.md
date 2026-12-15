@@ -98,17 +98,14 @@ schedule.
 
 ## 0.8.0 (planning)
 
-Not yet scheduled. Scope is deliberately narrow (decided 2026-11-29, extended 2026-12-15): 0.8
-contains only these six items, which SCP needs early. Other targets previously marked 0.8 in
-`ISSUES.md` move to a later release. Runtime-specific content that travels in the same release,
-such as a runtime's own rule formats, is defined by that runtime, not by SCS.
+Not yet scheduled. Scope is deliberately narrow (decided 2026-11-29, revised 2026-12-15): 0.8 makes
+Policy SCDs enforceable in a common way, in one RFC (RFC 0004). Other targets previously marked 0.8
+in `ISSUES.md` move to a later release. SCS holds static context owned by roles and never names
+people; authorizations, departments, owners by name and tool maps belong to the runtime.
 
-- **Cedar compile target** for Policy SCDs, with stable rule ids (ISS-083).
-- **Identity map**: where department membership comes from (ISS-084, narrowed 2026-12-15).
-- **Tool map bundle**, with a canonical action vocabulary (ISS-085).
-- **Published policy-digest construction rule**, with RFC 8785 canonicalization (ISS-086).
-- **Department tree** (ISS-087).
-- **Authorization line items**: AI systems, tools and models, each with owner and role (ISS-088).
+- **Cedar compile target** for enforceable Policy SCDs, forbid-only, with stable rule ids (ISS-083).
+- **Action vocabulary** that policies can name alongside capability classes (ISS-089).
+- **RFC 8785 canonical JSON** and the digest and rule ids a runtime records with each decision (ISS-086).
 
 ## Beyond 0.7.0
 
