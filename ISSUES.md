@@ -12,13 +12,15 @@ from those lines by `python scripts/issues_scorecard.py`, and CI checks it is cu
 
 ## Scorecard
 
-86 issues: open 20 · proposed 1 · deferred 4 · done 61.
+88 issues: open 22 · proposed 1 · deferred 4 · done 61.
 
 | Target | Issue | Title | Status | Priority | Effort | Spec | Evidence |
 |---|---|---|---|---|---|---|---|
 | 0.8 | ISS-083 | Cedar compile target for Policy SCDs | open | high | L | yes | expected |
-| 0.8 | ISS-084 | Identity-to-policy-set mapping bundle | open | high | M | yes | expected |
+| 0.8 | ISS-084 | Identity map: where membership comes from | open | high | M | yes | expected |
 | 0.8 | ISS-085 | Tool map bundle | open | high | M | yes | expected |
+| 0.8 | ISS-087 | Department tree | open | high | M | yes | expected |
+| 0.8 | ISS-088 | Authorization line items | open | high | M | yes | expected |
 | 0.8 | ISS-086 | Published policy-digest construction rule | open | medium | S | yes | expected |
 | later | ISS-064 | Audience of SCD items | open | high | L | yes | strong |
 | later | ISS-065 | Placement facts | open | high | L | yes | strong |
@@ -1348,15 +1350,16 @@ the rule ids must be stable across releases. Background:
 `~/Projects/work/creative/projects/scs-scp-research-11.2026/cedar.md`. Consumer: SCP ADR 0002
 (deployment ledger, audit record). Likely needs an RFC.
 
-### ISS-084 - Identity-to-policy-set mapping bundle
+### ISS-084 - Identity map: where membership comes from
 **Status:** open
 **Target:** 0.8 · **Priority:** high · **Effort:** M · **Spec:** yes · **Evidence:** expected
-An approved, versioned map from IdP roles or groups to an SCS policy set and context artifact.
-It is approved in SCS, not edited in a runtime database, and its digest is recorded in each
-audit record. Define the format and validation; keep it IdP-neutral (Keycloak, Entra, Okta map
-onto the same keys). Background:
-`~/Projects/work/creative/projects/scs-scp-research-11.2026/identity.md`. Consumer: SCP ADR 0002
-item 4.
+Narrowed 2026-12-15. The department tree (ISS-087) and authorization line items (ISS-088) now
+decide what each department may use, so the identity map no longer maps people or groups to
+policy sets. It states only where membership comes from: which identity-system attribute or group
+holds a person's department, and how its values match departments in the tree. Approved in SCS
+and digest-bound like the rest of the release; read only, so membership itself stays in the
+identity system. Keep it IdP-neutral (Keycloak, Entra, Okta map onto the same keys). Background:
+`~/Projects/work/creative/projects/scs-scp-research-11.2026/identity.md`.
 
 ### ISS-085 - Tool map bundle
 **Status:** open
@@ -1365,14 +1368,38 @@ A separate bundle mapping real tool names to the Policy SCD capability classes, 
 keyed by a hash of the tool definition so a changed definition no longer matches. Unmapped
 tools are denied in strict mode and reported in observe mode. Its own bundle so it can be
 released without a policy release. Runtimes may restrict without a release; widening access
-needs a release. Background: `cedar.md` §8. Consumer: SCP ADR 0002 items 4 and 8.
+needs a release. Added 2026-12-15: carry a canonical action vocabulary (shell, file read, file
+write, MCP call to a named server), and allow mapping by tool name plus an argument
+discriminator, since one tool can map to more than one action (an editor that reads with one
+command and writes with another). Background: `cedar.md` §8. Consumer: SCP ADR 0002 items 4 and 8.
 
 ### ISS-086 - Published policy-digest construction rule
 **Status:** open
 **Target:** 0.8 · **Priority:** medium · **Effort:** S · **Spec:** yes · **Evidence:** expected
-No current audit-record draft defines what a `policyDigest` is computed over. Specify how a
-verifier computes it from an SCS release: `source_digest`, the rule ids that decided, and the
-identity-map and tool-map digests, with canonicalization. To be offered as review comments on
-draft-gilda-audit-agent-audit-record and AAIF O&T issue #41, not as a separate spec. Background:
-`~/Projects/work/creative/projects/scs-scp-research-11.2026/12-verifiable-action-records.md`. Depends on ISS-083 to
-ISS-085.
+No current audit-record draft defines what a `policyDigest` is computed over. Specify how a verifier
+computes it from an SCS release: `source_digest`, the rule ids that decided, and the identity-map
+and tool-map digests, with canonicalization. Added 2026-12-15: adopt RFC 8785 (JCS) as the
+canonicalization; every bundle, SCD and manifest in this repository canonicalizes to the same bytes
+under RFC 8785 and the 0.7 serializer, so no existing digest changes. To be offered as review
+comments on draft-gilda-audit-agent-audit-record and AAIF O&T issue #41, not as a separate spec.
+Background:
+`~/Projects/work/creative/projects/scs-scp-research-11.2026/12-verifiable-action-records.md`.
+Depends on ISS-083 to ISS-085.
+
+### ISS-087 - Department tree
+**Status:** open
+**Target:** 0.8 · **Priority:** high · **Effort:** M · **Spec:** yes · **Evidence:** expected
+Added 2026-12-15. An approved, versioned tree of an organization's departments: each department
+with a stable id, a name and its parent. Authorizations on a department apply to every department
+beneath it. The tree is the authority; directories such as Entra hold department as a flat
+attribute and can't supply one. Define the format and validation (one root, no cycles, unique
+ids, every parent present).
+
+### ISS-088 - Authorization line items
+**Status:** open
+**Target:** 0.8 · **Priority:** high · **Effort:** M · **Spec:** yes · **Evidence:** expected
+Added 2026-12-15. One line item per AI system, tool or model authorized for a department (ISS-087),
+a named person, or an agentic application's agent. Each names an owner (a person in the identity
+system) and the owner's role, both required; an optional typed reference to its risk assessment
+in the QMS; and an optional supplier (a named vendor, in-house or open source). Tools are named by
+their tool-map entry (ISS-085). Define the format and validation.

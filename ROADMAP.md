@@ -98,14 +98,17 @@ schedule.
 
 ## 0.8.0 (planning)
 
-Not yet scheduled. Scope is deliberately narrow (decided 2026-11-29): 0.8 contains only these
-four items, which SCP's evidence-layer direction (SCP ADR 0002) needs early. Other targets
-previously marked 0.8 in `ISSUES.md` move to a later release.
+Not yet scheduled. Scope is deliberately narrow (decided 2026-11-29, extended 2026-12-15): 0.8
+contains only these six items, which SCP needs early. Other targets previously marked 0.8 in
+`ISSUES.md` move to a later release. Runtime-specific content that travels in the same release,
+such as a runtime's own rule formats, is defined by that runtime, not by SCS.
 
 - **Cedar compile target** for Policy SCDs, with stable rule ids (ISS-083).
-- **Identity-to-policy-set mapping bundle** (ISS-084).
-- **Tool map bundle** (ISS-085).
-- **Published policy-digest construction rule** (ISS-086).
+- **Identity map**: where department membership comes from (ISS-084, narrowed 2026-12-15).
+- **Tool map bundle**, with a canonical action vocabulary (ISS-085).
+- **Published policy-digest construction rule**, with RFC 8785 canonicalization (ISS-086).
+- **Department tree** (ISS-087).
+- **Authorization line items**: AI systems, tools and models, each with owner and role (ISS-088).
 
 ## Beyond 0.7.0
 
