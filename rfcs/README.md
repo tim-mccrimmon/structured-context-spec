@@ -94,6 +94,7 @@ Idea Discussion → RFC Written → PR Submitted → Community Review (2+ weeks)
 | Number | Title | Author | Status | PR |
 |--------|-------|--------|--------|----|
 | 0003 | Review Profiles | @tim-mccrimmon | Stub (not yet open for review) | |
+| 0004 | Enforceable Policy | @tim-mccrimmon | Draft (not yet open for review) | |
 
 ### Accepted (Pending Implementation)
 
