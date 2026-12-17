@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "scs-validator"
-version = "0.7.1"
+version = "0.8.0"
 description = "Validator for Structured Context Specification (SCS) documents and bundles"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -30,6 +30,7 @@ dependencies = [
     "colorama>=0.4",
     "tabulate>=0.9",
     "semver>=3.0",
+    "rfc8785>=0.1.4,<0.2",
 ]
 
 [project.optional-dependencies]

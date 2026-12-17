@@ -265,6 +265,26 @@ codes:
   PARSE_YAML_SYNTAX:
     severity: error
     meaning: The file is not valid YAML.
+  POLICY_ACTION_RESERVED:
+    severity: error
+    meaning: A Policy SCD with kind policy names the reserved action unmapped.
+  POLICY_ACTION_UNKNOWN:
+    severity: error
+    meaning: A Policy SCD with kind policy names an action that is not in the SCS action vocabulary.
+  POLICY_KIND_SUGGESTED:
+    severity: info
+    meaning: A Policy SCD without kind would validate as enforceable; adding kind policy lets scs compile
+      --target cedar compile it.
+  POLICY_KIND_TIER:
+    severity: error
+    meaning: kind policy is set on an SCD that is not a Project SCD.
+  POLICY_REQUIRES_APPROVAL:
+    severity: error
+    meaning: An operation in a Policy SCD with kind policy uses requires_approval, which only advisory
+      policies may carry.
+  POLICY_RULE_ID_DUPLICATE:
+    severity: error
+    meaning: Two forbidden operations in one Policy SCD have the same rule id.
   PROVENANCE_PLACEHOLDER:
     severity: warning
     meaning: A working SCD or bundle has a placeholder created_by (developer, an empty name, or an example
@@ -404,6 +424,9 @@ codes:
   SCHEMA_NOT_FOUND:
     severity: error
     meaning: A JSON Schema file the validator needs could not be found.
+  SCHEMA_POLICY_INVALID:
+    severity: error
+    meaning: A Policy SCD with kind policy has content that does not validate against kinds/policy.schema.json.
   SCHEMA_SCD_INVALID:
     severity: error
     meaning: An SCD does not validate against the JSON Schema for its tier.

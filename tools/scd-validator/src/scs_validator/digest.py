@@ -12,12 +12,12 @@ from __future__ import annotations
 
 import datetime
 import hashlib
-import json
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
+import rfc8785
 import yaml
 
 from .names import bundle_name
@@ -28,6 +28,10 @@ DIGEST_RE = re.compile(r"^sha256:[0-9a-f]{64}$")
 
 class DigestError(Exception):
     """The digest can't be computed (an import cycle)."""
+
+
+class CanonicalError(DigestError):
+    """A document holds a value that has no canonical JSON form (RFC 8785)."""
 
 
 def _plain(data: Any) -> Any:
@@ -42,8 +46,13 @@ def _plain(data: Any) -> Any:
 
 
 def canonical_json(data: Any) -> str:
-    """Sorted keys, no insignificant whitespace, non-ASCII characters unescaped."""
-    return json.dumps(_plain(data), sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+    """RFC 8785, the JSON Canonicalization Scheme (SCS 0.8, RFC 0004 §4). A value with no
+    canonical form (NaN or infinity, an integer outside +/-(2^53 - 1), a lone surrogate) raises
+    CanonicalError."""
+    try:
+        return rfc8785.dumps(_plain(data)).decode("utf-8")
+    except (rfc8785.CanonicalizationError, UnicodeError) as e:
+        raise CanonicalError(f"no canonical JSON form: {e}") from e
 
 
 def digest_of(data: Any) -> str:

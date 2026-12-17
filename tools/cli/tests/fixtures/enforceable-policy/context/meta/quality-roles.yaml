@@ -1,0 +1,13 @@
+id: scd:meta:quality-roles
+type: meta
+title: Quality roles
+version: DRAFT
+description: Roles in the quality system.
+content:
+  roles:
+    - id: role:quality-engineer
+      name: Quality engineer
+      description: Maintains controlled documents.
+provenance:
+  created_by: quality-lead@example.org
+  created_at: "2026-12-15T00:00:00Z"

@@ -87,6 +87,12 @@ Every code the SCS tools emit, with its severity. Generated from
 | `PARSE_JSON_SYNTAX` | error | The file is not valid JSON. |
 | `PARSE_NOT_AN_OBJECT` | error | The file parses, but its top level is not a mapping/object. |
 | `PARSE_YAML_SYNTAX` | error | The file is not valid YAML. |
+| `POLICY_ACTION_RESERVED` | error | A Policy SCD with kind policy names the reserved action unmapped. |
+| `POLICY_ACTION_UNKNOWN` | error | A Policy SCD with kind policy names an action that is not in the SCS action vocabulary. |
+| `POLICY_KIND_SUGGESTED` | info | A Policy SCD without kind would validate as enforceable; adding kind policy lets scs compile --target cedar compile it. |
+| `POLICY_KIND_TIER` | error | kind policy is set on an SCD that is not a Project SCD. |
+| `POLICY_REQUIRES_APPROVAL` | error | An operation in a Policy SCD with kind policy uses requires_approval, which only advisory policies may carry. |
+| `POLICY_RULE_ID_DUPLICATE` | error | Two forbidden operations in one Policy SCD have the same rule id. |
 | `PROVENANCE_PLACEHOLDER` | warning | A working SCD or bundle has a placeholder created_by (developer, an empty name, or an example or invalid domain) (D-71). |
 | `RELATIONSHIP_CITATION_INVALID` | error | A std: citation target is not in the std:<standard>[:<edition>][#<clause>] form. |
 | `RELATIONSHIP_CITATION_WRONG_TYPE` | error | A std: citation is the target of a relationship other than satisfies. |
@@ -130,6 +136,7 @@ Every code the SCS tools emit, with its severity. Generated from
 | `SCHEMA_DOMAIN_MANIFEST_INVALID` | error | A domain manifest does not validate against the domain manifest JSON Schema. |
 | `SCHEMA_LOAD_FAILED` | error | A JSON Schema file the validator needs could not be read or is not valid JSON. |
 | `SCHEMA_NOT_FOUND` | error | A JSON Schema file the validator needs could not be found. |
+| `SCHEMA_POLICY_INVALID` | error | A Policy SCD with kind policy has content that does not validate against kinds/policy.schema.json. |
 | `SCHEMA_SCD_INVALID` | error | An SCD does not validate against the JSON Schema for its tier. |
 | `SCHEMA_VALIDATION_FAILED` | error | Schema validation itself failed with an unexpected exception, so the document was not checked. |
 | `STACK_ARTIFACT_INVALID` | error | An input to scs stack is not a runtime artifact (not YAML or JSON, or not valid against schema/runtime/runtime-artifact-schema.json). |
