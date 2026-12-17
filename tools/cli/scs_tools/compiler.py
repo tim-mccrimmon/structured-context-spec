@@ -47,9 +47,10 @@ def _short_name(prefixed_id: str) -> str:
     return prefixed_id.rsplit(":", 1)[-1]
 
 
-def compile_tree(tree: Any, allow_draft: bool = False, include_cites: bool = True) -> CompileResult:
-    """Compile a resolved bundle tree (`scs_validator.resolver.BundleTree`)."""
-    result = CompileResult()
+def check_release(tree: Any, allow_draft: bool, result: CompileResult) -> Optional[str]:
+    """The checks every compile target shares: the tree resolves, DRAFT bundles only with
+    --allow-draft, and every versioned bundle still matches what was versioned. Errors go into
+    `result`; returns the root's verified content digest, or None."""
     root = tree.root
     for path, reason in tree.index.unreadable if tree.index is not None else []:
         try:
@@ -64,7 +65,7 @@ def compile_tree(tree: Any, allow_draft: bool = False, include_cites: bool = Tru
         result.errors.append(
             f"Only domain and project bundles can be compiled; {root.id} is type '{root.type}'."
         )
-        return result
+        return None
 
     for edge in tree.unresolved_imports:
         result.errors.append(f"Import '{edge.ref}' in {edge.importer.id} could not be resolved.")
@@ -79,7 +80,7 @@ def compile_tree(tree: Any, allow_draft: bool = False, include_cites: bool = Tru
             "DRAFT bundles cannot be compiled without --allow-draft: " + ", ".join(drafts)
         )
     if result.errors:
-        return result
+        return None
 
     # Every versioned bundle in the tree must still match what was versioned, whatever the
     # root's state, and no flag overrides it (D-16). The root's digest goes into the artifact
@@ -102,6 +103,17 @@ def compile_tree(tree: Any, allow_draft: bool = False, include_cites: bool = Tru
             )
         elif check.bundle is root and not drafts:
             source_digest = content_digest(root, tree_index(tree)).digest
+    if result.errors:
+        return None
+
+    return source_digest
+
+
+def compile_tree(tree: Any, allow_draft: bool = False, include_cites: bool = True) -> CompileResult:
+    """Compile a resolved bundle tree (`scs_validator.resolver.BundleTree`)."""
+    result = CompileResult()
+    root = tree.root
+    source_digest = check_release(tree, allow_draft, result)
     if result.errors:
         return result
 
@@ -138,6 +150,8 @@ def compile_tree(tree: Any, allow_draft: bool = False, include_cites: bool = Tru
         out.append(item)
 
     for scd in tree.scds:
+        if scd.data.get("kind") == "policy":
+            continue  # enforceable policy compiles to Cedar, never into the artifact (RFC 0004)
         content = scd.data.get("content")
         content = content if isinstance(content, dict) else {}
         if not any(content.get(k) for k in ("prohibitions", "directives", "facts")):

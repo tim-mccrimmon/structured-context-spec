@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://structuredcontext.dev/schema/vocabulary/actions-v1.json",
+  "title": "SCS action vocabulary, version 1",
+  "description": "The fixed set of actions an enforceable Policy SCD may name (RFC 0004 §2). Adding an action needs a new SCS version; a domain must not extend it.",
+  "version": 1,
+  "actions": [
+    {"id": "shell", "means": "Run a command"},
+    {"id": "file_read", "means": "Read a file"},
+    {"id": "file_write", "means": "Create or change a file"},
+    {"id": "file_delete", "means": "Delete a file"},
+    {"id": "web_fetch", "means": "Fetch a URL"},
+    {"id": "web_search", "means": "Search the web"},
+    {"id": "mcp_call", "means": "Call a tool on an MCP server"},
+    {"id": "agent_delegate", "means": "Hand work to a sub-agent"},
+    {"id": "model_call", "means": "Call a model"},
+    {"id": "unmapped", "means": "A call the runtime could not classify", "reserved": true}
+  ],
+  "enum": ["shell", "file_read", "file_write", "file_delete", "web_fetch", "web_search", "mcp_call", "agent_delegate", "model_call"]
+}

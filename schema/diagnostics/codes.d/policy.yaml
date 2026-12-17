@@ -1,0 +1,23 @@
+# Enforceable Policy SCDs and the Cedar compile target (SCS 0.8, RFC 0004).
+codes:
+  SCHEMA_POLICY_INVALID:
+    severity: error
+    meaning: A Policy SCD with kind policy has content that does not validate against kinds/policy.schema.json.
+  POLICY_KIND_TIER:
+    severity: error
+    meaning: kind policy is set on an SCD that is not a Project SCD.
+  POLICY_REQUIRES_APPROVAL:
+    severity: error
+    meaning: An operation in a Policy SCD with kind policy uses requires_approval, which only advisory policies may carry.
+  POLICY_ACTION_UNKNOWN:
+    severity: error
+    meaning: A Policy SCD with kind policy names an action that is not in the SCS action vocabulary.
+  POLICY_ACTION_RESERVED:
+    severity: error
+    meaning: A Policy SCD with kind policy names the reserved action unmapped.
+  POLICY_RULE_ID_DUPLICATE:
+    severity: error
+    meaning: Two forbidden operations in one Policy SCD have the same rule id.
+  POLICY_KIND_SUGGESTED:
+    severity: info
+    meaning: A Policy SCD without kind would validate as enforceable; adding kind policy lets scs compile --target cedar compile it.

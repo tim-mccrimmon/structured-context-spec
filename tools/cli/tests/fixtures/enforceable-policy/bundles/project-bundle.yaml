@@ -1,0 +1,12 @@
+id: bundle:doc-control
+type: project
+version: DRAFT
+title: Document control
+description: Enforceable policy for controlled documents.
+imports: []
+scds:
+  - scd:meta:quality-roles
+  - scd:project:policy-controlled-documents
+provenance:
+  created_by: quality-lead@example.org
+  created_at: "2026-12-15T00:00:00Z"

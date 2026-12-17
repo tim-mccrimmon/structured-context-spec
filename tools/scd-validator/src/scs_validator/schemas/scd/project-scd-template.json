@@ -14,6 +14,11 @@
       "type": "string",
       "const": "project"
     },
+    "kind": {
+      "type": "string",
+      "enum": ["policy"],
+      "description": "kind: policy marks a Policy SCD as enforceable (SCS 0.8, RFC 0004): its content must validate against kinds/policy.schema.json, and scs compile --target cedar compiles it."
+    },
     "title": {
       "type": "string",
       "minLength": 1

@@ -1,0 +1,18 @@
+id: scd:project:policy-controlled-documents
+type: project
+kind: policy
+title: "Controlled documents: read-only for AI agents"
+version: DRAFT
+description: AI agents may read controlled documents but not change or delete them.
+content:
+  applies_to_roles: [role:quality-engineer]
+  permitted_operations:
+    - capability: fetch-data
+      resource: controlled-document
+  forbidden_operations:
+    - id: no-delete
+      action: file_delete
+      resource: controlled-document
+provenance:
+  created_by: quality-lead@example.org
+  created_at: "2026-12-15T00:00:00Z"

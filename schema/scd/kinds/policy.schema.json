@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://structuredcontext.dev/schema/scd/kinds/policy.schema.json",
+  "title": "Enforceable Policy SCD content (kind: policy)",
+  "description": "The content of a Policy SCD with kind: policy (RFC 0004 §1). Closed: every field is listed. The policy only forbids; what is allowed is the runtime's decision.",
+  "type": "object",
+  "additionalProperties": false,
+  "anyOf": [
+    {"required": ["permitted_operations"]},
+    {"required": ["forbidden_operations"]}
+  ],
+  "properties": {
+    "applies_to_roles": {
+      "type": "array",
+      "description": "The roles the policy applies to; omitted means everyone the bundle governs.",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {"type": "string", "pattern": "^role:[a-zA-Z0-9._-]+$"}
+    },
+    "permitted_operations": {
+      "type": "array",
+      "description": "For each resource named here, every call on it whose action and capability are not listed for it is forbidden.",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["resource"],
+        "oneOf": [
+          {"required": ["capability"], "not": {"required": ["action"]}},
+          {"required": ["action"], "not": {"required": ["capability"]}}
+        ],
+        "properties": {
+          "capability": {"$ref": "#/$defs/capability"},
+          "action": {"$ref": "#/$defs/action"},
+          "resource": {"$ref": "#/$defs/resource"}
+        }
+      }
+    },
+    "forbidden_operations": {
+      "type": "array",
+      "description": "Each entry forbids every call matching it.",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id"],
+        "anyOf": [
+          {"required": ["capability"]},
+          {"required": ["action"]},
+          {"required": ["resource"]}
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The rule's id, written by the author and unique within the SCD; the rule is <SCD id>#<id>.",
+            "pattern": "^[a-z0-9][a-z0-9-]*$"
+          },
+          "capability": {"$ref": "#/$defs/capability"},
+          "action": {"$ref": "#/$defs/action"},
+          "resource": {"$ref": "#/$defs/resource"}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "capability": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]*$"},
+    "action": {"type": "string", "pattern": "^[a-z][a-z_]*$"},
+    "resource": {"type": "string", "minLength": 1, "pattern": "^[^\"\\\\\\s]+$"}
+  }
+}

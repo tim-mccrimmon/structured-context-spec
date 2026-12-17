@@ -8,6 +8,7 @@ import jsonschema
 from jsonschema import Draft202012Validator
 
 from .parser import Parser
+from .policy_kind import PolicyKindValidator
 from .utils import ValidationError, ValidationResult, find_schema_file, get_tier_from_id
 
 
@@ -22,6 +23,7 @@ class SchemaValidator:
         """
         self.schema_dir = schema_dir
         self._schema_cache: Dict[str, Dict[str, Any]] = {}
+        self.policy = PolicyKindValidator(schema_dir)
 
     def validate_scd(self, scd: Dict[str, Any], file_path: str | None = None) -> ValidationResult:
         """Validate an SCD against its tier-specific schema.
@@ -87,6 +89,9 @@ class SchemaValidator:
                     code="SCHEMA_VALIDATION_FAILED",
                 )
             )
+
+        if result.passed:
+            result.extend(self.policy.validate_scd(scd, file_path))
 
         if result.passed:
             result.details["tier"] = tier

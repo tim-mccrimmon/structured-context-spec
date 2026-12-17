@@ -39,7 +39,7 @@ jobs:
       - name: Install both packages (editable) and test dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install -e tools/scd-validator -e tools/cli pytest pytest-cov
+          pip install -e tools/scd-validator -e "tools/cli[cedar]" pytest pytest-cov
       - name: scs-validator tests
         working-directory: tools/scd-validator
         run: python -m pytest tests
@@ -48,6 +48,27 @@ jobs:
         run: python -m pytest tests
       - name: Examples are current (rebuilt with the engine, ISS-070)
         run: python examples/build.py --check
+
+  cedar:
+    # The Cedar compile target's output, checked with the official Cedar CLI as well as cedarpy
+    # (RFC 0004 §3; cedarpy is not supported by the Cedar team).
+    name: Cedar output (official CLI)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: |
+          pip install -e tools/scd-validator -e "tools/cli[cedar]"
+          cargo install cedar-policy-cli --version "^4" --locked
+      - name: Compile the example and validate it with the Cedar CLI
+        run: |
+          scs compile tools/cli/tests/fixtures/enforceable-policy/bundles/project-bundle.yaml \
+            --target cedar --allow-draft -o build/cedar
+          cedar validate --schema build/cedar/scs.cedarschema --schema-format cedar \
+            --policies build/cedar/scs-policies.cedar
 
   lint:
     # ruff (E, F, W, I), black and mypy, configured in each package's pyproject.toml (ISS-036)
