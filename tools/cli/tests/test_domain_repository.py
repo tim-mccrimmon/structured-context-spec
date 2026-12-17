@@ -269,7 +269,7 @@ def test_workspace_config_keys(tmp_path: Path, monkeypatch):
     assert project["name"] == "pump" and project["bundle_type"] == "project"
     assert domain["ontology"] == "mca" and project["ontology"] == "cdmo"
     for config in (domain, project):
-        assert config["scs_version"] == "0.7.0"
+        assert config["scs_version"] == "0.8.0"
         assert config["tools_version"]
 
 

@@ -22,4 +22,4 @@ A Domain also gets `company` (facts about the organization) and `prohibited` (bi
 prohibitions). The concepts are a starting point, not a requirement: keep what applies,
 retire the rest, and add your own with `scs add bundle <name> --new`. Other Ontology Models
 (`cdmo`, `mca`, `personal`) have their own concepts; see
-[`spec/0.7/domain-ontology.md`](https://github.com/tim-mccrimmon/structured-context-spec/blob/main/spec/0.7/domain-ontology.md).
+[`spec/0.8/domain-ontology.md`](https://github.com/tim-mccrimmon/structured-context-spec/blob/main/spec/0.8/domain-ontology.md).

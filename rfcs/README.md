@@ -101,13 +101,12 @@ Idea Discussion → RFC Written → PR Submitted → Community Review (2+ weeks)
 |--------|-------|--------|---------------|----------------|
 | 0001 | Domain Ontology (replaces "Concern") | @tim-mccrimmon | 2026-09-21 | ISS-001 – ISS-005 |
 | 0002 | Agent-Mediated SCS | @tim-mccrimmon | 2026-10-25 | ISS-042 – ISS-055 |
-| 0004 | Enforceable Policy | @tim-mccrimmon | 2026-12-17 | ISS-083, ISS-086, ISS-089 |
 
 ### Implemented
 
 | Number | Title | Author | Implemented In | PR |
 |--------|-------|--------|----------------|----|
-| (None currently) | | | | |
+| 0004 | Enforceable Policy | @tim-mccrimmon | 0.8.0 | #33 |
 
 ### Rejected/Deferred
 

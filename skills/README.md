@@ -3,7 +3,7 @@
 Four skills in the open [Agent Skills](https://agentskills.io/specification) format that let an
 AI assistant operate SCS for a user: build and maintain a Domain repository, validate it, version
 it, and compile it, with the user confirming every change. They follow
-[`spec/0.7/agent-interface.md`](../spec/0.7/agent-interface.md). Every write goes through the SCS
+[`spec/0.8/agent-interface.md`](../spec/0.8/agent-interface.md). Every write goes through the SCS
 tools (`scs`, `scs-validate`) in machine mode; the skills carry the conversation and the judgment.
 
 | Skill | Does |

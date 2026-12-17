@@ -1,7 +1,7 @@
 # SCS Documentation
 
 Guides for using the Structured Context Specification (SCS). The normative text is the
-[specification](https://github.com/tim-mccrimmon/structured-context-spec/blob/main/spec/0.7/overview.md); these pages explain how to use it.
+[specification](https://github.com/tim-mccrimmon/structured-context-spec/blob/main/spec/0.8/overview.md); these pages explain how to use it.
 
 ---
 
@@ -24,22 +24,23 @@ Guides for using the Structured Context Specification (SCS). The normative text 
 - **[Placement](placement/README.md)**: putting a compiled artifact where an AI service reads it
 - **[Install Matrix](install-matrix.md)**: which AI clients the skills have been tried in
 - **[Glossary](glossary.yaml)**: short definitions; the full ones are in
-  [Terminology](https://github.com/tim-mccrimmon/structured-context-spec/blob/main/spec/0.7/terminology.md)
+  [Terminology](https://github.com/tim-mccrimmon/structured-context-spec/blob/main/spec/0.8/terminology.md)
 
 ---
 
 ## Reference
 
-### Specification (0.7)
-- [Overview](https://github.com/tim-mccrimmon/structured-context-spec/blob/main/spec/0.7/overview.md)
-- [Core Model](https://github.com/tim-mccrimmon/structured-context-spec/blob/main/spec/0.7/core-model.md)
-- [Bundle Format](https://github.com/tim-mccrimmon/structured-context-spec/blob/main/spec/0.7/bundle-format.md): bundles, the Domain repository, versioning
-- [Runtime Artifact](https://github.com/tim-mccrimmon/structured-context-spec/blob/main/spec/0.7/runtime-artifact.md): what `scs compile` produces
-- [Domain Ontology](https://github.com/tim-mccrimmon/structured-context-spec/blob/main/spec/0.7/domain-ontology.md)
-- [Citations](https://github.com/tim-mccrimmon/structured-context-spec/blob/main/spec/0.7/citations.md)
-- [Agent Interface](https://github.com/tim-mccrimmon/structured-context-spec/blob/main/spec/0.7/agent-interface.md): how agents operate SCS for a user
-- [Governance & Compliance](https://github.com/tim-mccrimmon/structured-context-spec/blob/main/spec/0.7/governance-and-compliance.md)
-- [Terminology](https://github.com/tim-mccrimmon/structured-context-spec/blob/main/spec/0.7/terminology.md)
+### Specification (0.8)
+- [Overview](https://github.com/tim-mccrimmon/structured-context-spec/blob/main/spec/0.8/overview.md)
+- [Core Model](https://github.com/tim-mccrimmon/structured-context-spec/blob/main/spec/0.8/core-model.md)
+- [Bundle Format](https://github.com/tim-mccrimmon/structured-context-spec/blob/main/spec/0.8/bundle-format.md): bundles, the Domain repository, versioning
+- [Runtime Artifact](https://github.com/tim-mccrimmon/structured-context-spec/blob/main/spec/0.8/runtime-artifact.md): what `scs compile` produces
+- [Enforceable Policy](https://github.com/tim-mccrimmon/structured-context-spec/blob/main/spec/0.8/enforceable-policy.md): `kind: policy`, the action vocabulary, `scs compile --target cedar`
+- [Domain Ontology](https://github.com/tim-mccrimmon/structured-context-spec/blob/main/spec/0.8/domain-ontology.md)
+- [Citations](https://github.com/tim-mccrimmon/structured-context-spec/blob/main/spec/0.8/citations.md)
+- [Agent Interface](https://github.com/tim-mccrimmon/structured-context-spec/blob/main/spec/0.8/agent-interface.md): how agents operate SCS for a user
+- [Governance & Compliance](https://github.com/tim-mccrimmon/structured-context-spec/blob/main/spec/0.8/governance-and-compliance.md)
+- [Terminology](https://github.com/tim-mccrimmon/structured-context-spec/blob/main/spec/0.8/terminology.md)
 
 ### Tools, skills, and examples
 - **[Agent Skills](https://github.com/tim-mccrimmon/structured-context-spec/blob/main/skills/README.md)**: `scs-domain`, `scs-project`, `scs-validate`, `scs-explain`
@@ -52,8 +53,8 @@ Guides for using the Structured Context Specification (SCS). The normative text 
 
 ## Versions
 
-This documentation corresponds to **SCS 0.7.0**. For changes between versions, see the
-migration guides, starting with [MIGRATION-0.7.0.md](MIGRATION-0.7.0.md).
+This documentation corresponds to **SCS 0.8.0**. For changes between versions, see the
+migration guides, starting with [MIGRATION-0.8.0.md](MIGRATION-0.8.0.md).
 
 ---
 

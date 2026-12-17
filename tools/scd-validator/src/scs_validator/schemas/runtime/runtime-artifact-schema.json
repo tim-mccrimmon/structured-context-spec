@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://structuredcontext.dev/schema/runtime-artifact.schema.json",
   "title": "SCS Runtime Artifact",
-  "description": "A compiled Domain or Project bundle: the self-contained governance context a runtime delivers to an AI agent (spec/0.7/runtime-artifact.md).",
+  "description": "A compiled Domain or Project bundle: the self-contained governance context a runtime delivers to an AI agent (spec/0.8/runtime-artifact.md).",
   "type": "object",
   "required": ["scs_runtime", "id", "type", "version", "title", "sources", "rules"],
   "properties": {

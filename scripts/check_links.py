@@ -12,7 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 TREES = ["spec", "docs", "rfcs", "skills"]
-FILES = ["README.md", "CONTRIBUTING.md", "RELEASE-NOTES-0.7.0.md"]
+FILES = ["README.md", "CONTRIBUTING.md", "RELEASE-NOTES-0.7.0.md", "RELEASE-NOTES-0.8.0.md"]
 # Released history, kept as published.
 FROZEN = ["spec/0.3", "spec/0.5", "docs/MIGRATION-0.3.md"]
 # The shared skill references link to `placement/`, which skills/sync.py copies into each skill

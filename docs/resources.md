@@ -50,7 +50,7 @@ git clone https://github.com/tim-mccrimmon/structured-context-spec.git
 cd structured-context-spec
 
 # Explore the spec
-ls spec/0.7/
+ls spec/0.8/
 
 # Try the Agent Skills in Claude Code (see skills/README.md)
 cp -R skills/scs-* ~/.claude/skills/

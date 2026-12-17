@@ -65,7 +65,7 @@ applies, retire the rest, and add your own concepts.
 By citation only. A rule cites `std:<standard>[:<edition>][#<clause>]`, for regulations as
 well (`std:21-cfr-820`, `std:eu-ai-act-2024-1689`). Standard text is never copied into SCS,
 and the compiled artifact tells the assistant not to present wording from memory as the text
-of a cited standard. See [Citations](https://github.com/tim-mccrimmon/structured-context-spec/blob/main/spec/0.7/citations.md).
+of a cited standard. See [Citations](https://github.com/tim-mccrimmon/structured-context-spec/blob/main/spec/0.8/citations.md).
 
 ## How does versioning work?
 
@@ -113,4 +113,4 @@ every query. A runtime can deliver both.
 ## Version
 
 This FAQ describes SCS 0.7.0. Normative definitions are in
-[Terminology](https://github.com/tim-mccrimmon/structured-context-spec/blob/main/spec/0.7/terminology.md).
+[Terminology](https://github.com/tim-mccrimmon/structured-context-spec/blob/main/spec/0.8/terminology.md).

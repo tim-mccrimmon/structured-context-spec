@@ -1,7 +1,6 @@
 # SCS Roadmap
 
-Current stable: **0.6.0** (tagged `v0.6.0`, 2026-10-19). In development: **0.7.0**, on branch
-`0.7-dev`.
+Current stable: **0.8.0** (tagged `v0.8.0`).
 
 Granular backlog: `ISSUES.md`. Design proposals: `rfcs/`.
 
@@ -13,8 +12,16 @@ Granular backlog: `ISSUES.md`. Design proposals: `rfcs/`.
 - **0.6.0:** Domain (Global) and Project bundles as independent trees; standards as citations
   only; prohibitions, directives, and facts compiled into a deterministic runtime artifact by
   `scs compile`; the packaged meta bundle. See `RELEASE-NOTES-0.6.0.md`.
+- **0.7.0** (2026-11-17)**:** agent-mediated SCS (RFC 0002): Domain repositories, verifiable
+  versions, the machine interface, intake and Agent Skills. 0.7.1 (2026-11-17) installs from the
+  GitHub release. See `RELEASE-NOTES-0.7.0.md` and `RELEASE-NOTES-0.7.1.md`.
+- **0.8.0:** enforceable Policy SCDs (RFC 0004): `kind: policy`, the action vocabulary, the
+  Cedar compile target with stable rule ids, and RFC 8785 canonical JSON. See
+  `RELEASE-NOTES-0.8.0.md`.
 
-## SCS 0.7.0: theme
+The 0.7.0 theme and workstreams below are kept as the record of that release.
+
+## SCS 0.7.0 (released): theme
 
 **Approved, versioned context as the source of truth for AI, produced through conversation.**
 Through 0.6.0, using SCS means learning the spec. 0.7.0 makes an AI assistant the intended way
@@ -96,18 +103,18 @@ inform decisions; the maintainer may shorten an RFC's comment period, as was don
 The transition to broader community governance is deferred to 1.0, which this roadmap does not
 schedule.
 
-## 0.8.0 (planning)
+## 0.8.0 (released)
 
-Not yet scheduled. Scope is deliberately narrow (decided 2026-11-29, revised 2026-12-15): 0.8 makes
-Policy SCDs enforceable in a common way, in one RFC (RFC 0004). Other targets previously marked 0.8
-in `ISSUES.md` move to a later release. SCS holds static context owned by roles and never names
-people; authorizations, departments, owners by name and tool maps belong to the runtime.
+Scope was deliberately narrow (decided 2026-11-29, revised 2026-12-15): 0.8 makes Policy SCDs
+enforceable in a common way, in one RFC (RFC 0004, accepted 2026-12-17). SCS holds static context
+owned by roles and never names people; authorizations, departments, owners by name and tool maps
+belong to the runtime.
 
 - **Cedar compile target** for enforceable Policy SCDs, forbid-only, with stable rule ids (ISS-083).
 - **Action vocabulary** that policies can name alongside capability classes (ISS-089).
 - **RFC 8785 canonical JSON** and the digest and rule ids a runtime records with each decision (ISS-086).
 
-## Beyond 0.7.0
+## Beyond 0.8.0
 
 Not scheduled:
 

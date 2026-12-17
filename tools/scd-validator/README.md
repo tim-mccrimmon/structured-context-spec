@@ -272,7 +272,7 @@ See the main [CONTRIBUTING.md](../../CONTRIBUTING.md) for contribution guideline
 
 - [Validator Overview](VALIDATOR_OVERVIEW.md) - Technical design document
 - [Validation Guide](../../docs/validation-guide.md) - What is checked, and what the results mean
-- [SCS Specification](../../spec/0.7/) - Core specification
+- [SCS Specification](../../spec/0.8/) - Core specification
 
 ## License
 

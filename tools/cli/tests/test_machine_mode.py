@@ -126,7 +126,7 @@ def assert_dry_run_matches(workspace: Path, *args: str, input: str = "") -> Dict
 def test_exit_0_version_envelope():
     data = envelope(run("--version", "--json"))
     assert data["command"] == "--version"
-    assert data["result"]["scs_version"] == data["scs_version"] == "0.7.0"
+    assert data["result"]["scs_version"] == data["scs_version"] == "0.8.0"
     assert data["result"]["tools_version"] == data["tools_version"]
 
 

@@ -14,7 +14,7 @@ vendor's documentation. Check the linked docs again before relying on a page muc
 that date.
 
 SCS ends at the versioned bundle and its compiled artifact
-([runtime-artifact.md](https://github.com/tim-mccrimmon/structured-context-spec/blob/main/spec/0.7/runtime-artifact.md)). Placing or transforming the
+([runtime-artifact.md](https://github.com/tim-mccrimmon/structured-context-spec/blob/main/spec/0.8/runtime-artifact.md)). Placing or transforming the
 artifact is your decision. SCS tools do not do it.
 
 ## Two artifacts, two places
@@ -94,6 +94,6 @@ scs stack ~/jdoe-context/domain/dist/jdoe-1.0.0.yaml \
 
 It lists every rule and fact with the layer it came from, and reports a bundle in two layers,
 a directive that mentions what another layer prohibits, identical text in two layers, and
-`DRAFT` layers ([runtime-artifact.md](https://github.com/tim-mccrimmon/structured-context-spec/blob/main/spec/0.7/runtime-artifact.md) §5). It reads only
+`DRAFT` layers ([runtime-artifact.md](https://github.com/tim-mccrimmon/structured-context-spec/blob/main/spec/0.8/runtime-artifact.md) §5). It reads only
 and changes nothing. It checks the artifacts, not the service: a rendering placed in a settings
 field is not read back.

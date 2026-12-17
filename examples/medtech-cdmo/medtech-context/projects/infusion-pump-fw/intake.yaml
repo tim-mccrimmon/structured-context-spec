@@ -1,5 +1,5 @@
 intake_version: '1.0'
-scs_version: 0.7.0
+scs_version: 0.8.0
 approvers:
   - person: Ravi Iyer <ravi.iyer@medtech-cdmo.test>
     role: Firmware Lead

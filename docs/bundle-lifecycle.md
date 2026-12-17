@@ -4,7 +4,7 @@
 
 How a Domain or Project bundle goes from a first draft to a released, compiled version, and
 how it changes after that. The normative rules are in
-[Bundle Format](https://github.com/tim-mccrimmon/structured-context-spec/blob/main/spec/0.7/bundle-format.md) §5 and §8.
+[Bundle Format](https://github.com/tim-mccrimmon/structured-context-spec/blob/main/spec/0.8/bundle-format.md) §5 and §8.
 
 ---
 
@@ -94,7 +94,7 @@ compiles the released version from its tag, not from the working copy, into
 `dist/<name>-<version>.yaml`: an identification rule, prohibitions, the meta rules,
 directives, then facts. The artifact carries the content digest as `source_digest`, so it
 can be matched to its approved version. The same source always produces the same bytes.
-See [Runtime Artifact](https://github.com/tim-mccrimmon/structured-context-spec/blob/main/spec/0.7/runtime-artifact.md).
+See [Runtime Artifact](https://github.com/tim-mccrimmon/structured-context-spec/blob/main/spec/0.8/runtime-artifact.md).
 
 `scs stack <outer> ... <inner>` previews artifacts loaded together, for example a Domain and
 a Project. Where the artifact goes next is the owner's decision; see
@@ -123,6 +123,6 @@ the version and the content digest, so anyone can check which content was approv
 
 - [Quick Start](quick-start-guide.md)
 - [Validation](validation-guide.md)
-- [Bundle Format](https://github.com/tim-mccrimmon/structured-context-spec/blob/main/spec/0.7/bundle-format.md)
-- [Governance & Compliance](https://github.com/tim-mccrimmon/structured-context-spec/blob/main/spec/0.7/governance-and-compliance.md)
+- [Bundle Format](https://github.com/tim-mccrimmon/structured-context-spec/blob/main/spec/0.8/bundle-format.md)
+- [Governance & Compliance](https://github.com/tim-mccrimmon/structured-context-spec/blob/main/spec/0.8/governance-and-compliance.md)
 - [Example repository](https://github.com/tim-mccrimmon/structured-context-spec/tree/main/examples/medtech-cdmo)

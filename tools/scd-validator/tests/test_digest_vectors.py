@@ -1,4 +1,4 @@
-"""Content digest test vectors (WP-00, spec/0.7/bundle-format.md §7.6).
+"""Content digest test vectors (WP-00, spec/0.8/bundle-format.md §7.6).
 
 The expected digests in tests/digest/expected.json were computed from the spec with jq and
 shasum (tests/digest/compute_expected.sh), not with this package.

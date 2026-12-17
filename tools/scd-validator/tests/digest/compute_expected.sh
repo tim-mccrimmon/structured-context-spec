@@ -1,5 +1,5 @@
 #!/bin/sh
-# Computes expected.json, the digest test vectors, from spec/0.7/bundle-format.md §7.6 alone.
+# Computes expected.json, the digest test vectors, from spec/0.8/bundle-format.md §7.6 alone.
 #
 # Independent of scs_validator: each YAML document under workspace/ and variants/ was
 # transcribed by hand to JSON under canonical/ (dates and timestamps written as §7.6 says);

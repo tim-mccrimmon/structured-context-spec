@@ -4,7 +4,7 @@ description: Validates a Structured Context (SCS) Domain repository with the SCS
 license: Apache-2.0
 compatibility: Needs Python 3.11+, git, and the SCS tools (scs-tools 0.7.0 or later); scripts/scs_engine.py checks and plans the install.
 metadata:
-  scs-spec: "0.7.0"
+  scs-spec: "0.8.0"
   scs-minimum-tools-version: "0.7.0"
 ---
 
