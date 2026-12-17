@@ -4,7 +4,7 @@
 - **RFC PR**: (leave blank, will be filled by maintainer)
 - **Tracking Issue**: (leave blank, will be filled when RFC is accepted)
 - **Author(s)**: Tim McCrimmon (@tim-mccrimmon)
-- **Status**: Draft (not yet open for review)
+- **Status**: Accepted (2026-12-17; comment period waived by the maintainer)
 - **Target**: SCS 0.8.0 (additive)
 - **Depends on**: RFC 0001 (Domain Ontology)
 - **Issues**: ISS-083, ISS-086, ISS-089
@@ -71,7 +71,8 @@ content:
     - capability: fetch-data
       resource: controlled-document
   forbidden_operations:
-    - action: file_delete
+    - id: no-delete
+      action: file_delete
       resource: controlled-document
 provenance:
   created_by: quality-lead@example.org
@@ -84,7 +85,7 @@ The policies only ever forbid: an enforceable Policy SCD narrows what a runtime 
 allow and never grants anything. What is allowed in the first place is the runtime's decision.
 
 When a runtime denies a call because of this rule, it records the release's content digest and
-the rule id `scd:project:policy-controlled-documents#1`. An auditor can recompute the digest from
+the rule id `scd:project:policy-controlled-documents#no-delete`. An auditor can recompute the digest from
 the tagged release, find the rule, and see it is the one the QMS approved.
 
 ---
@@ -93,7 +94,7 @@ the tagged release, find the rule, and see it is the one the QMS approved.
 
 ### 1. Enforceable Policy SCDs
 
-A Policy SCD MAY carry a top-level `kind: policy`. Such an SCD MUST have `type: project`, MUST NOT
+A Policy SCD MAY carry a top-level `kind: policy`, which means the SCD is enforceable. Such an SCD MUST have `type: project`, MUST NOT
 carry `directives`, `prohibitions` or `facts` (it is never compiled into the runtime artifact), and
 its `content` MUST validate against `schema/scd/kinds/policy.schema.json`, which is closed:
 
@@ -105,14 +106,17 @@ content:
       action: <action>
       resource: <string>                   # required
   forbidden_operations:                    # optional
-    - capability: <capability class>       # at least one of capability, action, resource
+    - id: <rule id>                        # required; unique within the SCD
+      capability: <capability class>       # at least one of capability, action, resource
       action: <action>
       resource: <string>
 ```
 
 At least one of `permitted_operations` and `forbidden_operations` MUST be present. `role:` values
 MUST be defined in the meta tier or the Domain's ontology. `requires_approval` (0.7) is not
-allowed with `kind: policy` (see Unresolved Questions).
+allowed with `kind: policy` (decided 2026-12-17): Cedar allows or denies and can't pause a call
+for approval. A Policy SCD that needs approval stays advisory. An "allow with approval" outcome
+may come in a later version, once a runtime can carry it out.
 
 A Policy SCD without `kind` keeps its 0.7 meaning: advisory and not compiled.
 
@@ -123,6 +127,17 @@ A Policy SCD without `kind` keeps its 0.7 meaning: advisory and not compiled.
   and capability are not listed for it is forbidden.
 
 An enforceable Policy SCD never permits. Calls that match none are decided by the runtime alone.
+
+**Rule ids** (decided 2026-12-17). Each compiled rule has an id that stays the same across releases
+for as long as the rule exists, so records, reports and anything else that names a rule keep
+pointing at the same one:
+
+- a `forbidden_operations` entry's rule is `<SCD id>#<id>`, where `id` is written by the author,
+  matches `^[a-z0-9][a-z0-9-]*$` and is unique within the SCD;
+- the restriction derived from a `resource` in `permitted_operations` is `<SCD id>#only:<resource>`.
+
+Reordering the entries changes no id. Changing what a rule means while keeping its id is allowed,
+and the release digest still tells the two versions apart; giving it a new id is clearer.
 
 **Roles.** SCS names roles; it never says who holds them. A runtime resolves a principal's roles
 from its own records. A Policy SCD with no `applies_to_roles` applies to every principal the
@@ -155,13 +170,13 @@ a capability class and resource; how it does so is outside SCS.
 - `scs.cedarschema`: a `Principal` type with a `roles` set attribute; one Cedar action per
   vocabulary action; a `Resource` type; and a context record with `capability` and `resource`
   (strings, optional).
-- `scs-policies.cedar`: one `forbid` policy per derived restriction, in the order written, each
-  annotated `@id("<SCD id>#<n>")` and `@source_digest("<content digest>")`.
+- `scs-policies.cedar`: one `forbid` policy per restriction, in the order written, each annotated
+  `@id` with its rule id (§1) and `@source_digest("<content digest>")`.
 
 Example output for the guide-level SCD:
 
 ```cedar
-@id("scd:project:policy-controlled-documents#1")
+@id("scd:project:policy-controlled-documents#only:controlled-document")
 forbid (principal, action, resource)
 when {
   principal.roles.contains("role:quality-engineer") &&
@@ -169,7 +184,7 @@ when {
   !(context has capability && context.capability == "fetch-data")
 };
 
-@id("scd:project:policy-controlled-documents#2")
+@id("scd:project:policy-controlled-documents#no-delete")
 forbid (principal, action == Action::"file_delete", resource)
 when {
   principal.roles.contains("role:quality-engineer") &&
@@ -211,6 +226,7 @@ business.
 | An `action` not in the vocabulary, or `unmapped` used | Error |
 | A `role:` not defined | Error |
 | A capability class not defined by the meta tier or the Domain | Error |
+| A `forbidden_operations` entry without an `id`, or an `id` used twice in one SCD | Error |
 | A Policy SCD without `kind` that would validate as `kind: policy` | Info (suggest adding it) |
 
 ### 6. Compatibility
@@ -256,13 +272,18 @@ a common way.
 
 ## Unresolved Questions
 
-1. **`requires_approval`.** Cedar decides; it doesn't pause for approval. Drop it from enforceable
-   policies, or define an "allow with approval" outcome runtimes implement?
-2. **Field name.** `kind` against alternatives such as `enforce: true`.
-3. **Principals without roles.** Should a policy be able to scope by something other than role,
-   such as a Project, or is "everyone the bundle governs" enough?
-4. **Rule id stability.** `#<n>` follows the order written, so reordering changes ids. Should each
-   operation carry its own `id` instead?
+1. **`requires_approval`.** Decided 2026-12-17: dropped from enforceable policies in 0.8
+   (Reference §1). Kept here so the record of the question stays.
+2. **Field name.** Decided 2026-12-17: `kind: policy`. It names what the content is and selects its
+   schema, and leaves room for other typed kinds; `enforce: true` would be a switch that still
+   needs the schema chosen some other way.
+3. **Principals without roles.** Decided 2026-12-17: roles, or everyone the bundle governs, is
+   enough for 0.8. A Policy SCD is `type: project`, so its Project is already its scope; scoping by
+   department, person or AI system is the runtime's authorization, not SCS. Another scope can be
+   added later without breaking 0.8 policies.
+4. **Rule id stability.** Decided 2026-12-17: each forbidden entry carries its own `id`, and a
+   permitted resource's restriction is named after the resource (Reference §1, Rule ids). Numbers
+   in the order written would change when entries were reordered.
 
 ---
 
