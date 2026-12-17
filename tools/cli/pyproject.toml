@@ -63,5 +63,10 @@ target-version = "py311"
 python_version = "3.11"
 ignore_missing_imports = false
 
+# cedarpy (the optional [cedar] extra) ships no type information
+[[tool.mypy.overrides]]
+module = ["cedarpy"]
+ignore_missing_imports = true
+
 [tool.ruff.lint]
 select = ["E", "F", "W", "I"]
