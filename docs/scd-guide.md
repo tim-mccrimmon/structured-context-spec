@@ -5,7 +5,7 @@
 A Structured Context Document (SCD) is one YAML file about one topic: the prohibitions,
 directives, and facts an AI assistant should follow and know about it. This page covers what
 an SCD holds and how to write content an assistant can act on. The normative definitions are
-in [Core Model](https://github.com/tim-mccrimmon/structured-context-spec/blob/main/spec/0.7/core-model.md) §4 and [Runtime Artifact](https://github.com/tim-mccrimmon/structured-context-spec/blob/main/spec/0.7/runtime-artifact.md) §2.
+in [Core Model](https://github.com/tim-mccrimmon/structured-context-spec/blob/main/spec/0.8/core-model.md) §4 and [Runtime Artifact](https://github.com/tim-mccrimmon/structured-context-spec/blob/main/spec/0.8/runtime-artifact.md) §2.
 
 ---
 
@@ -120,7 +120,7 @@ ask: could the assistant do this, or know this, while helping someone?
   `std:eu-ai-act-2024-1689`, `std:hipaa`.
 - Lowercase, with hyphens: IEC 62304:2006+A1:2015 is `std:iec-62304:2006-a1`.
 
-See [Citations](https://github.com/tim-mccrimmon/structured-context-spec/blob/main/spec/0.7/citations.md).
+See [Citations](https://github.com/tim-mccrimmon/structured-context-spec/blob/main/spec/0.8/citations.md).
 
 **`derived_from`** records where an item came from: `intake: <answer id>` from the intake
 record, or `source: <document id>` (with an optional `locator`) from its source documents.
@@ -133,7 +133,7 @@ It is never compiled. Reviewers use it to check each rule against its source.
 `relationships` are typed edges to other SCDs (`depends-on`, `constrains`, `refines`,
 `conflicts-with`, and others), or to a citation for `satisfies`, for tools that traverse
 context as a graph. They are optional and are not compiled. See
-[Core Model](https://github.com/tim-mccrimmon/structured-context-spec/blob/main/spec/0.7/core-model.md) §6.
+[Core Model](https://github.com/tim-mccrimmon/structured-context-spec/blob/main/spec/0.8/core-model.md) §6.
 
 ---
 

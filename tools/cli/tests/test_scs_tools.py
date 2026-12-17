@@ -847,7 +847,7 @@ def test_mca_scd_config_records_the_ontology_model(tmp_path: Path):
     root = scaffold_mca(tmp_path)
     config = (root / ".scs" / "config").read_text()
     assert "ontology: mca" in config
-    assert "scs_version: 0.7.0" in config  # the spec version (D-06)
+    assert "scs_version: 0.8.0" in config  # the spec version (D-06)
     assert "tools_version: " in config
 
 

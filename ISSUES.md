@@ -12,13 +12,10 @@ from those lines by `python scripts/issues_scorecard.py`, and CI checks it is cu
 
 ## Scorecard
 
-89 issues: open 19 · proposed 1 · deferred 4 · done 65.
+89 issues: open 16 · proposed 1 · deferred 4 · done 68.
 
 | Target | Issue | Title | Status | Priority | Effort | Spec | Evidence |
 |---|---|---|---|---|---|---|---|
-| 0.8 | ISS-083 | Cedar compile target for Policy SCDs | open | high | L | yes | expected |
-| 0.8 | ISS-089 | Action vocabulary | open | high | S | yes | expected |
-| 0.8 | ISS-086 | Published policy-digest construction rule | open | medium | S | yes | expected |
 | later | ISS-064 | Audience of SCD items | open | high | L | yes | strong |
 | later | ISS-065 | Placement facts | open | high | L | yes | strong |
 | later | ISS-077 | Starter Domains per ontology | open | high | L | yes | expected |
@@ -1335,7 +1332,7 @@ checking that at runtime is outside SCS. A clarification, not a new field: no RF
 approval record (version, content digest, review package path).
 
 ### ISS-083 - Cedar compile target for Policy SCDs
-**Status:** open
+**Status:** done (2026-12-17, SCS 0.8.0, RFC 0004, #33)
 **Target:** 0.8 · **Priority:** high · **Effort:** L · **Spec:** yes · **Evidence:** expected
 Policy SCDs (`spec/0.5/project-tier.md` §5.7) are advisory today; enforcement was left to a
 runtime-specific compilation step. Add `scs compile --target cedar`: emit a Cedar schema and
@@ -1375,7 +1372,7 @@ discriminator, since one tool can map to more than one action (an editor that re
 command and writes with another). Background: `cedar.md` §8. Consumer: SCP ADR 0002 items 4 and 8.
 
 ### ISS-086 - Published policy-digest construction rule
-**Status:** open
+**Status:** done (2026-12-17, SCS 0.8.0, RFC 0004, #33)
 **Target:** 0.8 · **Priority:** medium · **Effort:** S · **Spec:** yes · **Evidence:** expected
 No current audit-record draft defines what a `policyDigest` is computed over. Specify how a verifier
 computes it from an SCS release: `source_digest`, the rule ids that decided, with canonicalization.
@@ -1409,7 +1406,7 @@ in the QMS; and an optional supplier (a named vendor, in-house or open source). 
 their tool-map entry (ISS-085). Define the format and validation.
 
 ### ISS-089 - Action vocabulary
-**Status:** open
+**Status:** done (2026-12-17, SCS 0.8.0, RFC 0004, #33)
 **Target:** 0.8 · **Priority:** high · **Effort:** S · **Spec:** yes · **Evidence:** expected
 Added 2026-12-15 (RFC 0004 §2). A fixed vocabulary of agent actions (shell, file read, write and
 delete, web fetch and search, MCP call, delegation, model call, and a reserved `unmapped`) that

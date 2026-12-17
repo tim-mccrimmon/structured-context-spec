@@ -63,7 +63,7 @@ def test_intake_set_conforms_on_create_and_modify(repo: Path):
     conforms(repo, "intake", "set", "data", "[PHI, PII]")
     assert record(app) == {
         "intake_version": "1.0",
-        "scs_version": "0.7.0",
+        "scs_version": "0.8.0",
         "audience": "individual",
         "data": ["PHI", "PII"],
     }

@@ -23,7 +23,7 @@ from .utils import (
 )
 
 # Spec version the tools implement; `tools_version` is the package version.
-SCS_VERSION = "0.7.0"
+SCS_VERSION = "0.8.0"
 
 EXIT_OK = 0
 EXIT_ERRORS = 1

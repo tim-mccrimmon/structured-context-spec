@@ -1,6 +1,6 @@
 # Authoring SCDs
 
-Source: `spec/0.7/runtime-artifact.md` §2 and `spec/0.7/core-model.md` §4.
+Source: `spec/0.8/runtime-artifact.md` §2 and `spec/0.8/core-model.md` §4.
 
 ## An SCD
 

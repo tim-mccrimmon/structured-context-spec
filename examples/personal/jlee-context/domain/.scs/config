@@ -3,5 +3,5 @@ bundle_type: domain
 name: domain
 display_name: "Jordan Lee"
 ontology: personal
-scs_version: 0.7.0
+scs_version: 0.8.0
 tools_version: 0.8.0

@@ -1,4 +1,4 @@
-"""Content digests of versioned bundles (spec/0.7/bundle-format.md §7.6, RFC 0002 §11).
+"""Content digests of versioned bundles (spec/0.8/bundle-format.md §7.6, RFC 0002 §11).
 
 A bundle's content digest covers its manifest, every SCD it lists, and the content digest of
 every bundle it imports. Each document is parsed and serialized canonically before hashing,

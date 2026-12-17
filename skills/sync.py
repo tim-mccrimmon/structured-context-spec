@@ -28,8 +28,8 @@ ENGINE_SOURCE = SHARED / "scs_engine.py"
 STAGE_SKILLS = ("scs-domain", "scs-project")
 CODES = ROOT / "schema" / "diagnostics" / "codes.yaml"
 PLACEMENT = ROOT / "docs" / "placement"
-SPEC_LINK = re.compile(r"\]\(\.\./\.\./spec/0\.7/([a-z-]+\.md)\)")
-SPEC_URL = "https://github.com/tim-mccrimmon/structured-context-spec/blob/main/spec/0.7/"
+SPEC_LINK = re.compile(r"\]\(\.\./\.\./spec/0\.8/([a-z-]+\.md)\)")
+SPEC_URL = "https://github.com/tim-mccrimmon/structured-context-spec/blob/main/spec/0.8/"
 
 
 def skills() -> list:

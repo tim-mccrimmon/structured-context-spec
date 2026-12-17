@@ -23,7 +23,7 @@ from pathlib import Path
 
 MINIMUM_TOOLS_VERSION = "0.7.0"
 PACKAGE = "scs-tools"
-RELEASE = "0.7.1"
+RELEASE = "0.8.0"
 RELEASES = "https://github.com/tim-mccrimmon/structured-context-spec/releases/download"
 WHEEL_RE = re.compile(r"(scs_(?:tools|validator)-[0-9][^-]*-py3-none-any\.whl)$")
 HERE = Path(__file__).resolve().parent

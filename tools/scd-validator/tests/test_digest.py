@@ -1,4 +1,4 @@
-"""Content digests of versioned bundles (ISS-045, spec/0.7/bundle-format.md §7.6)."""
+"""Content digests of versioned bundles (ISS-045, spec/0.8/bundle-format.md §7.6)."""
 
 from __future__ import annotations
 

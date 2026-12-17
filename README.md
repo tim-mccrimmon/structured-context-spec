@@ -8,7 +8,7 @@ small, validated bundle. Once a person approves a version, it doesn't change. Wh
 vendor or runtime needs (a `CLAUDE.md`, an `AGENTS.md`, a system prompt, a gateway policy) is
 a rendering of that bundle, and can always be traced back to the version it came from.
 
-![Version](https://img.shields.io/badge/version-0.7.0-blue)
+![Version](https://img.shields.io/badge/version-0.8.0-blue)
 ![License](https://img.shields.io/badge/license-Apache_2.0-green)
 ![Status](https://img.shields.io/badge/status-active_development-orange)
 
@@ -67,8 +67,8 @@ what form you render it into, is up to you.
 ```bash
 # Python 3.11 or later, and git; installs scs and scs-validate from the GitHub release
 pip install \
-  https://github.com/tim-mccrimmon/structured-context-spec/releases/download/v0.7.1/scs_validator-0.7.1-py3-none-any.whl \
-  https://github.com/tim-mccrimmon/structured-context-spec/releases/download/v0.7.1/scs_tools-0.7.1-py3-none-any.whl
+  https://github.com/tim-mccrimmon/structured-context-spec/releases/download/v0.8.0/scs_validator-0.8.0-py3-none-any.whl \
+  https://github.com/tim-mccrimmon/structured-context-spec/releases/download/v0.8.0/scs_tools-0.8.0-py3-none-any.whl
 
 scs new domain acme-health --author "Jane Doe" --email jane@acme-health.org
 cd acme-health-context
@@ -89,16 +89,22 @@ SCS is released on GitHub, not PyPI. The `scs-tools` package on PyPI is an old, 
 lists its wheels and checksums.
 
 - [CLI documentation](tools/cli/README.md)
-- [Migrating to 0.7.0](docs/MIGRATION-0.7.0.md)
+- [Migrating to 0.8.0](docs/MIGRATION-0.8.0.md)
 - [Known issues](ISSUES.md)
 
 ---
 
 ## Where SCS Is Heading
 
-SCS 0.7.0 removes the requirement to learn the format: you describe your organization or
+SCS 0.7.0 removed the requirement to learn the format: you describe your organization or
 project to an AI assistant, and it builds, validates, and versions the bundles with you, asking
-for your approval at each step.
+for your approval at each step. SCS 0.8.0 makes Policy SCDs enforceable in a common way, while
+enforcement stays with the runtime.
+
+- **[RFC 0004: Enforceable Policy](rfcs/RFC-0004-enforceable-policy.md)** (implemented in
+  0.8.0). A Policy SCD marked `kind: policy` compiles to Cedar `forbid` policies with rule ids
+  that stay the same across releases, using a fixed action vocabulary; every digest uses RFC 8785
+  canonical JSON.
 
 - **[RFC 0002: Agent-Mediated SCS](rfcs/RFC-0002-agent-mediated-scs.md)** (implemented in
   0.7.0). An agent interface to the full lifecycle through Agent Skills and an optional
@@ -135,7 +141,7 @@ Feedback is welcome in Discussions and Issues.
 
 ```
 structured-context-spec/
-├── spec/0.7/          # Normative spec (current)
+├── spec/0.8/          # Normative spec (current)
 ├── schema/            # JSON Schemas
 ├── meta/              # The published meta bundle (bundle:meta:0.6.0)
 ├── tools/             # scs CLI and scs-validate
@@ -159,7 +165,7 @@ removed in 0.7.
 
 ## Contributing
 
-SCS is at 0.7, actively evolving, and open to contribution.
+SCS is at 0.8, actively evolving, and open to contribution.
 
 - **Discussions:** use cases, boundary arguments, counterexamples that break the model
 - **Issues:** schema problems, unclear terminology, missing examples

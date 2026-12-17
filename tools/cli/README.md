@@ -36,8 +36,9 @@ command:
 
 ```bash
 pip install \
-  https://github.com/tim-mccrimmon/structured-context-spec/releases/download/v0.7.1/scs_validator-0.7.1-py3-none-any.whl \
-  https://github.com/tim-mccrimmon/structured-context-spec/releases/download/v0.7.1/scs_tools-0.7.1-py3-none-any.whl
+  https://github.com/tim-mccrimmon/structured-context-spec/releases/download/v0.8.0/scs_validator-0.8.0-py3-none-any.whl \
+  https://github.com/tim-mccrimmon/structured-context-spec/releases/download/v0.8.0/scs_tools-0.8.0-py3-none-any.whl
+pip install cedarpy   # only for scs compile --target cedar
 ```
 
 SCS is released on GitHub, not PyPI. The `scs-tools` package on PyPI is an old, unrelated release; don't install it.
@@ -236,7 +237,17 @@ scs compile bundles/project-bundle.yaml --version 1.0.0 --stdout --format json
 The artifact is one self-contained file of the bundle's prohibitions, directives, and facts,
 written to `dist/<bundle-name>-<version>.yaml`. It has no timestamps, so the same source always
 gives the same bytes. With `--version`, the released content is compiled from its tag and the
-artifact carries its `source_digest`. See `spec/0.7/runtime-artifact.md`.
+artifact carries its `source_digest`. See `spec/0.8/runtime-artifact.md`.
+
+```bash
+scs compile bundles/project-bundle.yaml --version 1.0.0 --target cedar
+```
+
+`--target cedar` compiles the bundle's enforceable Policy SCDs (`kind: policy`) instead: it
+writes `scs.cedarschema` and `scs-policies.cedar` to `dist/<bundle-name>-<version>-cedar/`, one
+Cedar `forbid` policy per rule with its `@id` and `@source_digest`. The output is checked with
+`cedarpy` before it is written (install it, or `scs-tools[cedar]`). See
+`spec/0.8/enforceable-policy.md`.
 
 ### `scs stack` - Artifacts loaded together
 
@@ -249,7 +260,7 @@ Previews what a session receives when a client loads several artifacts in layers
 outermost first. It lists each layer and every rule and fact in stack order with the layer it
 came from, and reports a bundle in two layers (error), a directive that mentions what another
 layer prohibits (warning), identical text in two layers, and `DRAFT` layers (info). Rules are
-never merged, reordered, or dropped, and nothing is written. See `spec/0.7/runtime-artifact.md`
+never merged, reordered, or dropped, and nothing is written. See `spec/0.8/runtime-artifact.md`
 §5.
 
 ## Machine mode
@@ -278,7 +289,7 @@ the GitHub release that matches the `scs-tools` version that created the reposit
 
 ## Resources
 
-- [SCS specification](../../spec/0.7/)
+- [SCS specification](../../spec/0.8/)
 - [Migration guide, 0.6 to 0.7](../../docs/MIGRATION-0.7.0.md)
 - [Validator](../scd-validator/)
 - [Examples](../../examples/)

@@ -1,4 +1,4 @@
-"""Compile a Domain or Project bundle into a runtime artifact (spec/0.7/runtime-artifact.md).
+"""Compile a Domain or Project bundle into a runtime artifact (spec/0.8/runtime-artifact.md).
 
 The artifact holds prohibitions and directives as rules, and facts, in a fixed order, with no
 volatile content, so identical source always produces identical bytes.

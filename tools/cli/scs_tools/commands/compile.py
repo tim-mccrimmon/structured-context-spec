@@ -93,7 +93,7 @@ def compile(
     contains no timestamps or other volatile content, so the same source always produces the
     same bytes and hash. It is written to the workspace's dist/ directory as
     <bundle-name>-<version>.yaml unless --output or --stdout says otherwise.
-    See spec/0.7/runtime-artifact.md.
+    See spec/0.8/runtime-artifact.md.
 
     With --version, the released version is compiled from its tag, so the working tree's
     edits since then do not enter it. Without it, the working bundle is compiled, and a DRAFT

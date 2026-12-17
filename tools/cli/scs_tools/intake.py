@@ -116,7 +116,7 @@ class Record:
                 message += (
                     ". A citation edition cannot contain '+': write an amended edition as a slug,"
                     " for example std:iec-62304:2006-a1 for IEC 62304:2006+A1:2015"
-                    " (spec/0.7/citations.md section 3)"
+                    " (spec/0.8/citations.md section 3)"
                 )
             raise CommandError("INTAKE_SCHEMA_INVALID", message, path=self.shown())
         schema = json.loads(schema_dir.joinpath(*SCHEMA).read_text(encoding="utf-8"))

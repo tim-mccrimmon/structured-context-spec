@@ -256,7 +256,7 @@ class BundleValidator:
 
     def validate_digests(self, tree: BundleTree) -> ValidationResult:
         """Check every versioned bundle in the tree against the content digest in its version
-        manifest (spec/0.7/bundle-format.md §7.6). A mismatch is an error in every mode."""
+        manifest (spec/0.8/bundle-format.md §7.6). A mismatch is an error in every mode."""
         result = ValidationResult("bundle")
         for check in verify_tree(tree):
             fmt = dict(

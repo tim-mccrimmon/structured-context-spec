@@ -89,4 +89,4 @@ Run `scs-validate` with `--output json` for every diagnostic's code, file, and m
 
 - [Bundle Lifecycle](bundle-lifecycle.md)
 - [Validator README](https://github.com/tim-mccrimmon/structured-context-spec/blob/main/tools/scd-validator/README.md)
-- [Bundle Format](https://github.com/tim-mccrimmon/structured-context-spec/blob/main/spec/0.7/bundle-format.md) §9: validation rules
+- [Bundle Format](https://github.com/tim-mccrimmon/structured-context-spec/blob/main/spec/0.8/bundle-format.md) §9: validation rules
